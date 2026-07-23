@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentAI - Candidates</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="nav-brand">
+            <h1>🤖 TalentAI</h1>
+            <p class="subtitle">AI Resume Screening System</p>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/candidates" class="active">Candidates</a></li>
+        </ul>
+
+    </nav>
+
+    <main class="main-content">
+
+        <section class="candidates-section">
+
+            <h2>Candidate Rankings</h2>
+
+            <p class="section-description">
+                Candidates ranked by match score with Job Description
+            </p>
+
+            <!-- JD Selection -->
+
+            <div class="search-bar">
+
+                <select
+                    id="jdSelect"
+                    class="search-input">
+
+                    <option value="">Select Job Description</option>
+
+                </select>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="rankCandidates()">
+
+                    Rank Candidates
+
+                </button>
+
+            </div>
+
+            <br>
+
+            <!-- Candidate Search -->
+
+            <div class="search-bar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search candidates..."
+                    class="search-input">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="performSearch()">
+
+                    Search
+
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    onclick="clearSearch()">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+            <hr>
+
+            <div class="candidates-container">
+
+                <div
+                    id="candidatesList"
+                    class="candidates-list">
+
+                    <div class="placeholder">
+
+                        <p>No candidates available.</p>
+
+                        <a
+                            href="/upload"
+                            class="btn btn-primary">
+
+                            Upload Resume & Job Description
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            &copy; 2026 TalentAI. Powered by Azure AI.
+
+        </p>
+
+    </footer>
+
+</div>
+
+<script src="/static/candidates.js"></script>
+
+</body>
+</html>

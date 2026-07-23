@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>TalentAI Recruiter Chat</title>
+
+    <link rel="stylesheet" href="/static/chat.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>TalentAI</h2>
+
+        <button onclick="location.href='/'">
+            Dashboard
+        </button>
+
+        <button onclick="clearChat()">
+            New Chat
+        </button>
+
+        <hr>
+
+        <div class="tips">
+
+            <h3>Try Asking</h3>
+
+            <p>Compare David and Rahul</p>
+
+            <p>Who knows Azure?</p>
+
+            <p>Rank candidates for DevOps</p>
+
+            <p>Who has Machine Learning skills?</p>
+
+            <p>Generate interview questions</p>
+
+        </div>
+
+    </div>
+
+    <div class="chat-area">
+
+        <div class="header">
+
+            <h2>AI Recruitment Assistant</h2>
+
+            <span class="status">● Online</span>
+
+        </div>
+
+        <div id="chatBox" class="messages">
+
+            <div class="bot">
+
+                Hello 👋
+                
+                I'm your AI Recruitment Assistant.
+
+                Ask me anything about candidates, resumes, hiring, or interview preparation.
+
+            </div>
+
+        </div>
+
+        <div class="input-area">
+
+            <input
+                    id="query"
+                    type="text"
+                    placeholder="Ask about candidates..."
+                    onkeypress="if(event.key==='Enter') sendMessage()"
+            >
+
+            <button onclick="sendMessage()">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+const chatBox = document.getElementById("chatBox");
+
+async function sendMessage() {
+
+    const input = document.getElementById("query");
+
+    const question = input.value.trim();
+
+    if(question==="") return;
+
+    appendUser(question);
+
+    input.value="";
+
+    appendTyping();
+
+    try{
+
+        const response = await fetch("/api/chat",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                query:question
+            })
+
+        });
+
+        const data = await response.json();
+
+        removeTyping();
+
+        if(data.success){
+
+            appendBot(data.answer);
+
+        }else{
+
+            appendBot(data.error);
+
+        }
+
+    }catch(err){
+
+        removeTyping();
+
+        appendBot("Server Error : "+err);
+
+    }
+
+}
+
+function appendUser(text){
+
+    chatBox.innerHTML += `
+        <div class="user">${text}</div>
+    `;
+
+    scrollBottom();
+
+}
+
+function appendBot(text){
+
+    chatBox.innerHTML += `
+        <div class="bot">${text}</div>
+    `;
+
+    scrollBottom();
+
+}
+
+function appendTyping(){
+
+    chatBox.innerHTML += `
+        <div id="typing" class="bot">
+            Thinking...
+        </div>
+    `;
+
+    scrollBottom();
+
+}
+
+function removeTyping(){
+
+    const t=document.getElementById("typing");
+
+    if(t) t.remove();
+
+}
+
+function clearChat(){
+
+    chatBox.innerHTML=`
+        <div class="bot">
+            New conversation started.
+        </div>
+    `;
+
+}
+
+function scrollBottom(){
+
+    chatBox.scrollTop=chatBox.scrollHeight;
+
+}
+
+</script>
+
+</body>
+
+</html>

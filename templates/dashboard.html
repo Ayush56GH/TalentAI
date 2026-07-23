@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentAI - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>🤖 TalentAI</h1>
+                <p class="subtitle">AI Resume Screening System</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Dashboard</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/candidates">Candidates</a></li>
+                <li><a href="/chat">AI Recruiter Chat</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Welcome to TalentAI</h2>
+                    <p>Intelligent Resume Screening using Azure AI & RAG</p>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="card">
+                    <div class="card-icon">📄</div>
+                    <h3>Upload Resumes</h3>
+                    <p>Upload multiple resumes in PDF or DOCX format for processing.</p>
+                    <a href="/upload" class="btn btn-primary">Get Started</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3>Post Job Description</h3>
+                    <p>Upload a job description to match against candidate profiles.</p>
+                    <a href="/upload" class="btn btn-primary">Upload JD</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>View Candidates</h3>
+                    <p>See ranked candidates with match scores and profiles.</p>
+                    <a href="/candidates" class="btn btn-primary">View Candidates</a>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>System Status</h3>
+                    <p id="status-text">Checking system health...</p>
+                    <div id="status-indicator" class="status-indicator loading"></div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h3>How It Works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Upload Files</h4>
+                        <p>Upload resumes and job descriptions to get started.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Process with ETL</h4>
+                        <p>Azure Data Factory extracts and processes data.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Generate Embeddings</h4>
+                        <p>Azure OpenAI creates semantic embeddings.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h4>Rank Candidates</h4>
+                        <p>View candidates ranked by match score.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 TalentAI. Powered by Azure AI & FastAPI.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check system health
+        async function checkHealth() {
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                if (data.status === 'healthy') {
+                    document.getElementById('status-text').textContent = '✓ System Healthy';
+                    document.getElementById('status-indicator').className = 'status-indicator healthy';
+                } else {
+                    document.getElementById('status-text').textContent = '⚠ System Issue';
+                    document.getElementById('status-indicator').className = 'status-indicator warning';
+                }
+            } catch (error) {
+                document.getElementById('status-text').textContent = '✗ Connection Error';
+                document.getElementById('status-indicator').className = 'status-indicator error';
+            }
+        }
+
+        checkHealth();
+        setInterval(checkHealth, 10000); // Check every 10 seconds
+    </script>
+</body>
+</html>
