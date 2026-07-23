@@ -14,7 +14,7 @@ DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 # Uploads
 UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
-
+MAX_FILE_SIZE = 10 * 1024 * 1024   # 10 MB
 ALLOWED_RESUME_EXTENSIONS = {".pdf", ".docx"}
 ALLOWED_JD_EXTENSIONS = {".pdf", ".docx", ".txt"}
 
